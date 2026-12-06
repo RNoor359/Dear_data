@@ -1,25 +1,43 @@
 String[] lightData; //an array that holds each row in the CSV file
 String[][] data; //holds the seperated data
-Gravestone[] graves; //an array of Gravestone objects
+GraveStone[] graves; //an array of Gravestone objects
 
 int graveCount = 0;
 
 void setup(){
   size (1500, 1200);
-  lightData = loadStrings("valorant.csv"); //Load the data from CSV file
+  lightData = loadStrings("valorant.csv"); 
   data = new String[lightData.length][10]; 
   //Loop through each line of the file - starts at 1 bc the first line is headings
   for (int i = 1; i < lightData.length; i++) {
-    if (lightData[i].length() > 0) //if the String contains more than 0 characters
+    if (lightData[i].length() > 0){ //if the String contains more than 0 characters
       String[] dataItems = split(lightData[i], ","); //Split the line at each comma
-      //Checks that the CVS file has 10 columns
-      if(dataItems.length >= 10) {
-        data[graveCount] = dataItems; //put the info in a 2d array
-        graveCount++; //Counts how many matches have been loaded
-      
+      //Putting the seperated info in the 2D array
+      for (int d = 0; d < dataItems.length; d++) {
+        data[graveCount][d] = dataItems[d]; //put the info in a 2d array
       }
+      graveCount++;//Counts how many matches have been loaded
+    }
   }
   
+  
+  graves = new GraveStone[graveCount];
+  for (int i = 0; i < graveCount; i++) {
+    // % 10 - which column it belongs in (there are 10 columns and rows)
+    // /10 - which row it belongs in
+     float xpos = 75 + (i % 10) * 145; // * 145 allows no overlap
+     float ypos = 105 + (i/10) * 108;
+     graves[i] = new GraveStone(
+     int(data[i][1]), int(data[i][2]), 
+     int(data[i][3]), int(data[i][4]),
+     data[i][5], data[i][6], data[i][7], data[i][8], data[i][9], xpos, ypos);
+  }
 
   
 }
+
+void draw(){
+  background(35, 42, 35);
+  for(int i = 0; i < graveCount; i++) {
+     graves[i].display(); //displays the Gravestone
+  }
