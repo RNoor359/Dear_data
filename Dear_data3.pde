@@ -41,7 +41,7 @@ void setup(){
 void draw(){
   background(35, 42, 35);
   for(int i = 0; i < graveCount; i++) {
-   //  graves[i].display(); //displays the Gravestone
+     graves[i].displayCircle(); //displays the Gravestone
   }
 }  
 
@@ -82,7 +82,7 @@ class GraveStone{
   
   //draws small circles - makes up for the bird's eye view
   void displayCircle(){
-    fill(120,120,120);
+    fill(agentColour()); //calls the function which will return a colour
     noStroke();
     ellipse(x,y,50,50);
   }
@@ -115,6 +115,21 @@ class GraveStone{
     }
     else if (Agents == "Cypher"){
       return color(190,160,110);    
+    }
+    else if (Agents == "Gekko"){
+      return color(160,220,70);
+    }
+    else if (Agents == "Miks"){
+      return color(70,140,220);
+    }
+    else if (Agents == "Killjoy"){
+      return color(240,210,60);
+    }
+    else if (Agents == "Kayo"){
+      return color(90,130,160);
+    }
+    else if (Agents == "Iso"){
+       return color(110,70,180);
     }
     else {
       return color(150,150,150);
