@@ -28,8 +28,9 @@ void setup(){
   for (int i = 0; i < graveCount; i++) {
     // % 10 - which column it belongs in (there are 10 columns and rows)
     // /10 - which row it belongs in
-     float xpos = 75 + (i % 10) * 145; // * 145 allows no overlap
+     float xpos = 75 + (i % 10) * 145; // calculation position the gravestones
      float ypos = 60 + (i/10) * 75;
+     //Passes info to the constructor
      graves[i] = new GraveStone(
      int(data[i][1]), int(data[i][2]), 
      int(data[i][3]), int(data[i][4]),
@@ -45,13 +46,14 @@ void draw(){
      graves[i].displayCircle(); //displays the Gravestone
   }
   if(selectedGrave != -1){
-    graves[selectedGrave].displayGrave();
+    graves[selectedGrave].displayGrave(); //displays enlarged version
   }
   
 }  
 
 void mousePressed(){
   selectedGrave = -1;
+  //Checks every gravestone to see if the mouse has clicked on it
   for(int i = 0; i < graveCount; i++){
     if(graves[i].isClicked(mouseX, mouseY)) {
       selectedGrave = i; //the grave position the mouse is on
@@ -95,10 +97,11 @@ class GraveStone{
     x = xpos;
     y = ypos;
     
-     // Remembers the position of the flowers
+    // Remembers the position of the flowers
     flowerX = new float[assists];
     flowerY = new float[assists];
     
+    //Randomises the position for each flower
     for(int i = 0; i < assists; i++){
       flowerX[i] = random(610, 890);
       flowerY[i] = random(270, 530);
@@ -106,12 +109,13 @@ class GraveStone{
    }
 
   //draws small circles - makes up for the bird's eye view
+  //Represents the floor of the gravestone
   void displayCircle(){
     if (Result.equals("Won")){
-      fill(60,150,70); //Green floor if I have won
+      fill(60,150,70); //Green floor if I won
     }
     else{
-      fill(170,60,60); //Red floor if I have lost
+      fill(170,60,60); //Red floor if I lost
     }
     
     stroke(0);
@@ -143,9 +147,10 @@ class GraveStone{
     float centerY = 400;
     //Gravestone height from ACS
     float graveHeight = ACS;
-    ellipse(centerX, centerY, 350, 350);
+    ellipse(centerX, centerY, 350, 350); //Floor of the gravestone
     fill(agentColour());
     noStroke();
+    //the shapes that make up the gravestone
     ellipse(centerX, centerY - graveHeight/2, 100 , 100);
     rect(centerX - 50, centerY - graveHeight/2, 100, graveHeight);
     //Displaying the attributes
@@ -163,13 +168,12 @@ class GraveStone{
     displayAssistFlowers();
   }
   
+  //Loops through the num of assists and draws a flower
   void displayAssistFlowers(){
     for(int i =0; i < assists; i++){
       displayFlower(flowerX[i], flowerY[i]);
       }
     }
-  
-  
   
   void displayFlower(float flowerX, float flowerY){
     noStroke();
